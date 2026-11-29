@@ -5,17 +5,17 @@ class Solution {
         arr[j] = temp;
     }
     public int firstMissingPositive(int[] arr) {
-        int i=0;
-        while(i<arr.length){
-            if(i+1==arr[i] || arr[i]<=0 || arr[i] > arr.length) i++;
-            else if(arr[i] == arr[arr[i] - 1]) i++;
-            else{
-                swap(arr,i,arr[i]-1);
+        int i = 0;
+        int n = arr.length;
+        while(i<n){
+            if(arr[i]<=0 || arr[i]==i+1 || arr[i]>n || arr[i]==arr[arr[i]-1]) i++;
+            else swap(arr,i,arr[i]-1);
+        }
+        for(i=0; i<n; i++){
+            if(arr[i]!=i+1){
+                return i+1;
             }
         }
-        for(i=0; i<arr.length; i++){
-            if(arr[i]!=i+1) return i+1;
-        }
-        return arr.length+1;
+        return n+1;
     }
 }
