@@ -1,19 +1,11 @@
 class Solution {
-    public void swap(int arr[], int i, int j){
-        int temp = arr[i];
-        arr[i] = arr[j];
-        arr[j] = temp;
-    }
-    public int missingNumber(int[] arr) {
-        int i=0;
-        int n = arr.length;
-        while(i<n){
-            if(arr[i]==i || arr[i]==n) i++;
-            else swap(arr,i,arr[i]);
+    public int missingNumber(int[] nums) {
+        int s1 = 0;
+        int s2 = 0;
+        for(int i=0; i<=nums.length; i++){
+            s1+=i;
+            if(i!=nums.length) s2+=nums[i];
         }
-        for(i=0; i<n; i++){
-            if(arr[i]!=i) return i;
-        }
-        return i;
+        return s1-s2;
     }
 }
