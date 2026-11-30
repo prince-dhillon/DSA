@@ -28,5 +28,6 @@ class Solution {
         if(t1==null) t.next = t2;
         if(t2==null) t.next = t1;
         return dummy.next;
+        
     }
 }
