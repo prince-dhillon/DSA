@@ -10,10 +10,10 @@
  */
 class Solution {
     public ListNode rotateRight(ListNode head, int k) {
+        if(head==null || head.next==null) return head;
         ListNode slow = head;
         ListNode fast = head;
         ListNode t = head;
-        if(head==null || head.next==null) return head;
         int len = 0;
         while(t!=null){
             len++;
@@ -21,18 +21,14 @@ class Solution {
         }
         k = k%len;
         if(k==0) return head;
-        for(int i=0; i<k; i++){
-            fast = fast.next;
-        }
-        while(fast.next!=null){
+        for(int i=0; i<k; i++) fast = fast.next;
+        while(fast!=null && fast.next!=null){
             slow = slow.next;
             fast = fast.next;
         }
-        ListNode x = slow.next;
+        ListNode newHead = slow.next;
         slow.next = null;
         fast.next = head;
-
-        return x;
-
+        return newHead;
     }
 }
