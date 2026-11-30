@@ -11,52 +11,56 @@
  */
 public class Solution {
     public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
-        ListNode a = headA;
-        ListNode b = headB;
         int lenA = 0;
         int lenB = 0;
-        while(a!=null){
-            lenA++;
-            a = a.next;
-        }
-        while(b!=null){
-            lenB++;
-            b = b.next;
-        }
         ListNode t1 = headA;
         ListNode t2 = headB;
+        while(t1!=null){
+            lenA++;
+            t1 = t1.next;
+        }
+        while(t2!=null){
+            lenB++;
+            t2 = t2.next;
+        }
 
+        ListNode a = headA;
+        ListNode b = headB;
         if(lenA==lenB){
-            while(t1!=t2){
-                t1 = t1.next;
-                t2 = t2.next;
+            while(a!=null && b!=null){
+                if(a==b) return a;
+                else{
+                    a = a.next;
+                    b = b.next;
+                }
             }
-            return t2;
+        }
+        else if(lenA>lenB){
+            int l = lenA-lenB;
+            for(int i=0; i<l; i++){
+                a = a.next;
+            }
+            while(a!=null && b!=null){
+                if(a==b) return a;
+                else{
+                    a = a.next;
+                    b = b.next;
+                }
+            }
         }
         else{
-            if(lenB>lenA){
-                int len = lenB-lenA;
-                for(int i=0; i<len; i++){
-                    t2 = t2.next;
-                }
-                while(t1!=t2){
-                t1 = t1.next;
-                t2 = t2.next;
-                }
-                return t2;
+            int l = lenB-lenA;
+            for(int i=0; i<l; i++){
+                b = b.next;
             }
-            else{
-                int len = lenA-lenB;
-                for(int i=0; i<len; i++){
-                    t1 = t1.next;
+            while(a!=null && b!=null){
+                if(a==b) return a;
+                else{
+                    a = a.next;
+                    b = b.next;
                 }
-                while(t1!=t2){
-                t1 = t1.next;
-                t2 = t2.next;
-                }
-                return t2;
             }
         }
-        
+        return null;
     }
 }
