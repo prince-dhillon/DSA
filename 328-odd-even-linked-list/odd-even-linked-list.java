@@ -17,11 +17,9 @@ class Solution {
         while(t2!=null && t2.next!=null){
             t1.next = t2.next;
             t1 = t1.next;
-
             t2.next = t1.next;
             t2 = t2.next;
         }
-
         t1.next = x;
         return head;
     }
