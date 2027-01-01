@@ -10,28 +10,25 @@
  */
 class Solution {
     public ListNode partition(ListNode head, int x) {
-        ListNode a = new ListNode(-1);
-        ListNode b = new ListNode(-1);
-        ListNode ta = a;
-        ListNode tb = b;
+        ListNode t1 = new ListNode(-1);
+        ListNode t2 = new ListNode(-1);
         ListNode t = head;
+        ListNode ans = t1;
+        ListNode a = t2;
         while(t!=null){
             if(t.val<x){
-                ta.next = t;
-                ta = ta.next;
-                t = t.next;
+                t1.next = t;
+                t1 = t1.next;
             }
-            else{
-                tb.next = t;
-                tb = tb.next;
-                t = t.next;
+            else if(t.val>=x){
+                t2.next = t;
+                t2 = t2.next;
             }
+            t = t.next;
         }
-        tb.next = null;
-        a = a.next;
-        b = b.next;
-        if(a==null) return b;
-        ta.next = b;
-        return a;
+        t1.next = a.next;
+        t2.next = null;
+        return ans.next;
+        
     }
 }
