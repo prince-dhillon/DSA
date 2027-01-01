@@ -22,7 +22,6 @@ class Solution {
             }
         }
         i.next = j;
-        i = j;
         return head;
     }
 }
