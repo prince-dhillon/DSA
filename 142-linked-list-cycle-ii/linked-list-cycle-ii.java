@@ -14,16 +14,16 @@ public class Solution {
         if(head==null || head.next==null) return null;
         ListNode slow = head;
         ListNode fast = head;
+        ListNode t = head;
         while(fast!=null && fast.next!=null){
             slow = slow.next;
             fast = fast.next.next;
-            if(slow==fast) break;
+            if(slow == fast) break;
         }
         if(slow!=fast) return null;
-        ListNode t = head;
         while(t!=slow){
-            slow = slow.next;
             t = t.next;
+            slow = slow.next;
         }
         return t;
         
