@@ -29,25 +29,24 @@ class Solution {
             slow = slow.next;
             fast = fast.next.next;
         }
-        ListNode second = slow.next;
+        ListNode x = slow.next;
         slow.next = null;
-        
-        ListNode newHead = rev(second);
+        ListNode newHead = rev(x);
         ListNode dummy = new ListNode(-1);
         ListNode t = dummy;
-        ListNode t1 = head;
+        ListNode t1= head;
         ListNode t2 = newHead;
         while(t1!=null && t2!=null){
-
             t.next = t1;
             t = t.next;
-            t1 = t1.next;
+            if(t1!=null) t1 = t1.next;
 
             t.next = t2;
             t = t.next;
-            t2 = t2.next;
+            if(t2!=null) t2 = t2.next;
         }
-
         t.next = t1;
+
+        
     }
 }
